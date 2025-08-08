@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCare - Online Doctor Consultation</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        :root {
+            --primary-color: #0d6efd;
+            --secondary-color: #6c757d;
+            --accent-color: #198754;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+        }
+       
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+       
+        /* Video Background */
+        .video-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+       
+        .video-background video {
+            min-width: 100%;
+            min-height: 100%;
+            object-fit: cover;
+            opacity: 0.15;
+        }
+       
+        /* Overlay */
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.85);
+            z-index: -1;
+        }
+       
+        /* Navigation */
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.95) !important;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+       
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary-color) !important;
+        }
+       
+        .nav-link {
+            font-weight: 500;
+            margin: 0 8px;
+            transition: all 0.3s ease;
+        }
+       
+        .nav-link:hover {
+            color: var(--primary-color) !important;
+            transform: translateY(-2px);
+        }
+       
+        /* Hero Section */
+        .hero {
+            padding: 100px 0;
+            text-align: center;
+        }
+       
+        .hero h1 {
+            font-weight: 700;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s both;
+        }
+       
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s both 0.3s;
+        }
+       
+        .btn-consult {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            animation: fadeIn 1s both 0.6s;
+        }
+       
+        .btn-consult:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(13, 110, 253, 0.2);
+        }
+       
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background-color: rgba(248, 249, 250, 0.7);
+            backdrop-filter: blur(5px);
+        }
+       
+        .feature-card {
+            padding: 30px;
+            border-radius: 10px;
+            background-color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+       
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+       
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+       
+        /* Doctors Section */
+        .doctors {
+            padding: 80px 0;
+        }
+       
+        .doctor-card {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            margin-bottom: 30px;
+            background-color: white;
+        }
+       
+        .doctor-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+       
+        .doctor-img {
+            height: 250px;
+            object-fit: cover;
+            width: 100%;
+        }
+       
+        .doctor-info {
+            padding: 20px;
+        }
+       
+        .doctor-specialty {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+       
+        /* Appointment Section */
+        .appointment {
+            padding: 80px 0;
+            background-color: rgba(13, 110, 253, 0.05);
+        }
+       
+        .appointment-form {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+       
+        /* Form Validation Styles */
+        .is-valid {
+            border-color: #198754 !important;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3e%3cpath fill='%23198754' d='M2.3 6.73L.6 4.53c-.4-1.04.46-1.4 1.1-.8l1.1 1.4 3.4-3.8c.6-.63 1.6-.27 1.2.7l-4 4.6c-.43.5-.8.4-1.1.1z'/%3e%3c/svg%3e") !important;
+        }
+       
+        .is-invalid {
+            border-color: #dc3545 !important;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' width='12' height='12' fill='none' stroke='%23dc3545'%3e%3ccircle cx='6' cy='6' r='4.5'/%3e%3cpath stroke-linejoin='round' d='M5.8 3.6h.4L6 6.5z'/%3e%3ccircle cx='6' cy='8.2' r='.6' fill='%23dc3545' stroke='none'/%3e%3c/svg%3e") !important;
+        }
+       
+        .invalid-feedback {
+            display: none;
+            width: 100%;
+            margin-top: 0.25rem;
+            font-size: 0.875em;
+            color: #dc3545;
+        }
+       
+        .valid-feedback {
+            display: none;
+            width: 100%;
+            margin-top: 0.25rem;
+            font-size: 0.875em;
+            color: #198754;
+        }
+       
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 50px 0 20px;
+        }
+       
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: block;
+            margin-bottom: 10px;
+        }
+       
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+       
+        .social-icons a {
+            color: white;
+            font-size: 1.2rem;
+            margin-right: 15px;
+            transition: all 0.3s ease;
+        }
+       
+        .social-icons a:hover {
+            color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+       
+        /* Animations */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+       
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+       
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 60px 0;
+            }
+           
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+           
+            .appointment-form {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Video Background -->
+    <div class="video-background">
+        <video autoplay muted loop>
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-doctor-with-a-stethoscope-in-the-office-21939-large.mp4" type="video/mp4">
+        </video>
+    </div>
+    <div class="overlay"></div>
+   
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">MediCare</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#doctors">Doctors</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#appointment">Appointment</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+                <a href="#appointment" class="btn btn-primary ms-lg-3">Book Now</a>
+            </div>
+        </div>
+    </nav>
+   
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <h1 class="display-4 fw-bold">Quality Healthcare Made Simple</h1>
+                    <p class="lead">Connect with licensed doctors anytime, anywhere. Get personalized medical advice through secure video consultations.</p>
+                    <a href="#appointment" class="btn btn-consult">Consult a Doctor Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+   
+    <!-- Features Section -->
+    <section class="features" id="services">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-12 text-center">
+                    <h2 class="fw-bold">Our Services</h2>
+                    <p class="text-muted">Comprehensive healthcare solutions at your fingertips</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="feature-card animate__animated animate__fadeInUp">
+                        <div class="feature-icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <h3>Video Consultation</h3>
+                        <p>Secure video calls with experienced doctors from the comfort of your home.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card animate__animated animate__fadeInUp animate__delay-1s">
+                        <div class="feature-icon">
+                            <i class="fas fa-prescription-bottle-alt"></i>
+                        </div>
+                        <h3>E-Prescriptions</h3>
+                        <p>Get digital prescriptions that you can use at any pharmacy near you.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card animate__animated animate__fadeInUp animate__delay-2s">
+                        <div class="feature-icon">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <h3>Health Monitoring</h3>
+                        <p>Track your health metrics and share them with your doctor for better care.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+   
+    <!-- Doctors Section -->
+    <section class="doctors" id="doctors">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-12 text-center">
+                    <h2 class="fw-bold">Our Specialist Doctors</h2>
+                    <p class="text-muted">Experienced professionals ready to help you</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="doctor-card animate__animated animate__fadeIn">
+                        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Doctor" class="doctor-img">
+                        <div class="doctor-info">
+                            <h4>Dr. Sarah Johnson</h4>
+                            <p class="doctor-specialty">Cardiologist</p>
+                            <p class="text-muted">15 years experience</p>
+                            <a href="#appointment" class="btn btn-sm btn-outline-primary">Book Appointment</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="doctor-card animate__animated animate__fadeIn animate__delay-1s">
+                        <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Doctor" class="doctor-img">
+                        <div class="doctor-info">
+                            <h4>Dr. Michael Chen</h4>
+                            <p class="doctor-specialty">Neurologist</p>
+                            <p class="text-muted">12 years experience</p>
+                            <a href="#appointment" class="btn btn-sm btn-outline-primary">Book Appointment</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="doctor-card animate__animated animate__fadeIn animate__delay-2s">
+                        <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Doctor" class="doctor-img">
+                        <div class="doctor-info">
+                            <h4>Dr. Emily Wilson</h4>
+                            <p class="doctor-specialty">Pediatrician</p>
+                            <p class="text-muted">10 years experience</p>
+                            <a href="#appointment" class="btn btn-sm btn-outline-primary">Book Appointment</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="doctor-card animate__animated animate__fadeIn animate__delay-3s">
+                        <img src="https://images.unsplash.com/photo-1651008376811-b90baee60c1f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Doctor" class="doctor-img">
+                        <div class="doctor-info">
+                            <h4>Dr. Robert Davis</h4>
+                            <p class="doctor-specialty">Dermatologist</p>
+                            <p class="text-muted">18 years experience</p>
+                            <a href="#appointment" class="btn btn-sm btn-outline-primary">Book Appointment</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+   
+    <!-- Appointment Section -->
+    <section class="appointment" id="appointment">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="appointment-form animate__animated animate__zoomIn">
+                        <h2 class="text-center mb-4">Book an Appointment</h2>
+                        <form id="appointmentForm" novalidate>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="name" class="form-label">Full Name *</label>
+                                    <input type="text" class="form-control" id="name" required
+                                           minlength="3" maxlength="50"
+                                           pattern="^[a-zA-Z\s.'-]+$">
+                                    <div class="invalid-feedback">
+                                        Please provide a valid name (3-50 characters, only letters and spaces).
+                                    </div>
+                                    <div class="valid-feedback">
+                                        Looks good!
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="email" class="form-label">Email *</label>
+                                    <input type="email" class="form-control" id="email" required
+                                           pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$">
+                                    <div class="invalid-feedback">
+                                        Please provide a valid email address.
+                                    </div>
+                                    <div class="valid-feedback">
+                                        Looks good!
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="phone" class="form-label">Phone Number *</label>
+                                    <input type="tel" class="form-control" id="phone" required
+                                           pattern="^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$"
+                                           minlength="10" maxlength="15">
+                                    <div class="invalid-feedback">
+                                        Please provide a valid phone number (10-15 digits).
+                                    </div>
+                                    <div class="valid-feedback">
+                                        Looks good!
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="dob" class="form-label">Date of Birth *</label>
+                                    <input type="date" class="form-control" id="dob" required
+                                           max="<?php echo date('Y-m-d', strtotime('-18 years')); ?>">
+                                    <div class="invalid-feedback">
+                                        You must be at least 18 years old to book an appointment.
+                                    </div>
+                                    <div class="valid-feedback">
+                                        Looks good!
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="doctor" class="form-label">Select Doctor *</label>
+                                    <select class="form-select" id="doctor" required>
+                                        <option value="" selected disabled>Choose a doctor</option>
+                                        <option value="Dr. Sarah Johnson">Dr. Sarah Johnson - Cardiologist</option>
+                                        <option value="Dr. Michael Chen">Dr. Michael Chen - Neurologist</option>
+                                        <option value="Dr. Emily Wilson">Dr. Emily Wilson - Pediatrician</option>
+                                        <option value="Dr. Robert Davis">Dr. Robert Davis - Dermatologist</option>
+                                    </select>
+                                    <div class="invalid-feedback">
+                                        Please select a doctor.
+                                    </div>
+                                    <div class="valid-feedback">
+                                        Looks good!
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="department" class="form-label">Department *</label>
+                                    <select class="form-select" id="department" required>
+                                        <option value="" selected disabled>Select department</option>
+                                        <option value="Cardiology">Cardiology</option>
+                                        <option value="Neurology">Neurology</option>
+                                        <option value="Pediatrics">Pediatrics</option>
+                                        <option value="Dermatology">Dermatology</option>
+                                        <option value="General">General Medicine</option>
+                                    </select>
+                                    <div class="invalid-feedback">
+                                        Please select a department.
+                                    </div>
+                                    <div class="valid-feedback">
+                                        Looks good!
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="date" class="form-label">Appointment Date *</label>
+                                    <input type="date" class="form-control" id="date" required
+                                           min="<?php echo date('Y-m-d'); ?>">
+                                    <div class="invalid-feedback">
+                                        Please select a valid future date.
+                                    </div>
+                                    <div class="valid-feedback">
+                                        Looks good!
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="time" class="form-label">Preferred Time *</label>
+                                    <input type="time" class="form-control" id="time" required
+                                           min="09:00" max="17:00">
+                                    <div class="invalid-feedback">
+                                        Please select a time between 9:00 AM and 5:00 PM.
+                                    </div>
+                                    <div class="valid-feedback">
+                                        Looks good!
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <label for="symptoms" class="form-label">Symptoms/Reason for Visit *</label>
+                                    <textarea class="form-control" id="symptoms" rows="3" required
+                                              minlength="10" maxlength="500"></textarea>
+                                    <div class="invalid-feedback">
+                                        Please describe your symptoms (10-500 characters).
+                                    </div>
+                                    <div class="valid-feedback">
+                                        Looks good!
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="terms" required>
+                                        <label class="form-check-label" for="terms">
+                                            I agree to the <a href="#" data-bs-toggle="modal" data-bs-target="#termsModal">terms and conditions</a> *
+                                        </label>
+                                        <div class="invalid-feedback">
+                                            You must agree before submitting.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 text-center">
+                                    <button type="submit" class="btn btn-primary btn-lg pulse">Book Appointment</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+   
+    <!-- Terms Modal -->
+    <div class="modal fade" id="termsModal" tabindex="-1" aria-labelledby="termsModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="termsModalLabel">Terms and Conditions</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h6>1. Consultation Services</h6>
+                    <p>Our online consultation services are provided by licensed medical professionals. However, they do not replace in-person medical examinations for certain conditions.</p>
+                   
+                    <h6>2. Emergency Situations</h6>
+                    <p>This service is not for emergencies. In case of emergency, please call your local emergency number or visit the nearest hospital.</p>
+                   
+                    <h6>3. Privacy Policy</h6>
+                    <p>All your medical information will be kept confidential in accordance with HIPAA regulations and our privacy policy.</p>
+                   
+                    <h6>4. Prescription Policy</h6>
+                    <p>Prescriptions are at the discretion of the consulting physician and are only provided when medically appropriate.</p>
+                   
+                    <h6>5. Cancellation Policy</h6>
+                    <p>Appointments must be cancelled at least 24 hours in advance to avoid cancellation fees.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+   
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h3 class="text-white mb-4">MediCare</h3>
+                    <p>Providing quality healthcare services through innovative technology solutions.</p>
+                    <div class="social-icons mt-4">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5 class="text-white mb-4">Quick Links</h5>
+                    <div class="footer-links">
+                        <a href="#home">Home</a>
+                        <a href="#services">Services</a>
+                        <a href="#doctors">Doctors</a>
+                        <a href="#appointment">Appointment</a>
+                        <a href="#contact">Contact</a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4">
+                    <h5 class="text-white mb-4">Services</h5>
+                    <div class="footer-links">
+                        <a href="#">Video Consultation</a>
+                        <a href="#">E-Prescriptions</a>
+                        <a href="#">Health Monitoring</a>
+                        <a href="#">Second Opinions</a>
+                        <a href="#">Mental Health</a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4">
+                    <h5 class="text-white mb-4">Contact Us</h5>
+                    <div class="footer-links">
+                        <a href="#"><i class="fas fa-map-marker-alt me-2"></i> 123 Medical Drive, Health City</a>
+                        <a href="#"><i class="fas fa-phone me-2"></i> +1 (555) 123-4567</a>
+                        <a href="#"><i class="fas fa-envelope me-2"></i> info@medicare.com</a>
+                    </div>
+                </div>
+            </div>
+            <hr class="mt-5" style="background-color: rgba(255,255,255,0.1);">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p class="mb-0">&copy; 2023 MediCare. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
